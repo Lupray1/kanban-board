@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORKFLOW — Line Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/x-icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="floor">
+
+  <!-- ===== HEADER / LINE PLACARD ===== -->
+  <header class="placard">
+    <div class="placard-left">
+      <div class="stamp-mark">KB</div>
+      <div class="placard-titles">
+        <h1>WORKFLOW LINE BOARD</h1>
+        <p class="placard-sub">STATION STATUS &amp; WORK ORDER TRACKING</p>
+      </div>
+    </div>
+
+    <div class="placard-right">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="SEARCH ORDERS…" autocomplete="off">
+      </div>
+      <button class="btn-primary" id="newTaskBtn">
+        <span class="plus">+</span> NEW WORK ORDER
+      </button>
+      <button class="btn-ghost" id="resetBoardBtn" title="Clear saved data and reload defaults">
+        RESET BOARD
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== BOARD ===== -->
+  <main class="board" id="board">
+    <!-- columns injected by JS -->
+  </main>
+
+</div>
+
+<!-- ===== TASK MODAL ===== -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <span class="modal-eyebrow" id="modalEyebrow">NEW WORK ORDER</span>
+      <h2 id="modalTitle">Create Work Order</h2>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+
+    <form id="taskForm">
+      <label class="field-label" for="taskTitle">TITLE</label>
+      <input type="text" id="taskTitle" maxlength="60" placeholder="e.g. Rework hinge assembly" required>
+
+      <label class="field-label" for="taskDesc">DETAILS</label>
+      <textarea id="taskDesc" rows="3" maxlength="240" placeholder="Optional notes for this order…"></textarea>
+
+      <div class="field-row">
+        <div class="field-half">
+          <label class="field-label">PRIORITY</label>
+          <div class="priority-picker" id="priorityPicker">
+            <button type="button" class="pri-opt" data-pri="low">LOW</button>
+            <button type="button" class="pri-opt" data-pri="standard">STD</button>
+            <button type="button" class="pri-opt" data-pri="high">HIGH</button>
+            <button type="button" class="pri-opt" data-pri="urgent">URGENT</button>
+          </div>
+        </div>
+        <div class="field-half">
+          <label class="field-label" for="taskColumn">STATION</label>
+          <select id="taskColumn"></select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="deleteTaskBtn">DELETE</button>
+        <div class="modal-actions-right">
+          <button type="button" class="btn-ghost" id="cancelBtn">CANCEL</button>
+          <button type="submit" class="btn-primary" id="saveTaskBtn">SAVE ORDER</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 by Hiba.</p>
+        </div>
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
